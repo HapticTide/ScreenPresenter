@@ -224,6 +224,7 @@ log_step "创建 ZIP 包..."
 
 cd "$BUILD_DIR"
 ditto -c -k --sequesterRsrc --keepParent "$APP_NAME.app" "$APP_NAME.zip"
+shasum -a 256 "$APP_NAME.zip" > SHA256SUMS.txt
 cd "$PROJECT_DIR"
 
 ZIP_SIZE=$(stat -f%z "$ZIP_PATH")
@@ -312,6 +313,7 @@ RELEASE_NOTES=$(awk '/<!\[CDATA\[/,/\]\]>/' "$APPCAST_PATH" | \
 # 创建 Release 并上传
 gh release create "$VERSION" \
     "$ZIP_PATH" \
+    "$BUILD_DIR/SHA256SUMS.txt" \
     --repo "$GITHUB_REPO" \
     --title "ScreenPresenter $VERSION" \
     --notes "$RELEASE_NOTES"

@@ -43,20 +43,30 @@ ScreenPresenter 是一款 macOS 原生设备投屏工具，支持同时展示 iO
 
 ## 安装
 
-从 [GitHub Releases](https://github.com/HapticTide/ScreenPresenter/releases) 下载最新版本的 ZIP，解压后将 `ScreenPresenter.app` 拖入 `/Applications`。
+### 一键安装（推荐）
 
-### 打开未签名构建
+```sh
+curl -fsSL https://raw.githubusercontent.com/HapticTide/ScreenPresenter/main/install.sh | sh
+```
 
-GitHub Actions 自动构建的开源产物未进行 Developer ID 签名和公证。首次打开时，如果 macOS 提示“无法验证开发者”或阻止启动，请确认应用来源可信后执行：
+脚本会校验 SHA-256，把 `ScreenPresenter.app` 安装到 `/Applications`（非管理员账户为 `~/Applications`）并打开，再次执行即可更新。设置 `SCREENPRESENTER_DEST` 可安装到其他目录。脚本很短，可先阅读：[`install.sh`](install.sh)。
 
-```bash
+发布版本为 ad-hoc 签名，未经 Developer ID 签名和公证。浏览器下载的应用带有隔离属性，首次启动会被门禁拦截；`curl` 下载不带该属性，因此无需额外操作。
+
+### 手动安装
+
+从 [GitHub Releases](https://github.com/HapticTide/ScreenPresenter/releases/latest) 下载最新版本的 ZIP，解压后将 `ScreenPresenter.app` 拖入 `/Applications`。
+
+手动下载后首次打开时，如果 macOS 提示“无法验证开发者”或阻止启动，请在确认来源可信后移除隔离属性：
+
+```sh
 xattr -dr com.apple.quarantine /Applications/ScreenPresenter.app
 open /Applications/ScreenPresenter.app
 ```
 
 如果你把 App 放在其他目录，请把命令中的路径替换为实际路径，例如：
 
-```bash
+```sh
 xattr -dr com.apple.quarantine ~/Downloads/ScreenPresenter.app
 open ~/Downloads/ScreenPresenter.app
 ```

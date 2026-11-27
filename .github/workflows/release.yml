@@ -130,6 +130,7 @@ jobs:
           app_path="${{ steps.build.outputs.app_path }}"
           release_dir="$PWD/build/release"
           zip_path="$release_dir/${APP_NAME}-${version}.zip"
+          fixed_zip_path="$release_dir/${APP_NAME}.zip"
           checksum_path="$release_dir/SHA256SUMS.txt"
 
           rm -rf "$release_dir"
@@ -140,14 +141,16 @@ jobs:
             cd "$app_parent"
             ditto -c -k --sequesterRsrc --keepParent "${APP_NAME}.app" "$zip_path"
           )
+          cp "$zip_path" "$fixed_zip_path"
 
           (
             cd "$release_dir"
-            shasum -a 256 "$(basename "$zip_path")" > "$checksum_path"
+            shasum -a 256 "$(basename "$zip_path")" "$(basename "$fixed_zip_path")" > "$checksum_path"
           )
 
           echo "release_dir=$release_dir" >> "$GITHUB_OUTPUT"
           echo "zip_path=$zip_path" >> "$GITHUB_OUTPUT"
+          echo "fixed_zip_path=$fixed_zip_path" >> "$GITHUB_OUTPUT"
           echo "checksum_path=$checksum_path" >> "$GITHUB_OUTPUT"
 
       - name: Sign update with Sparkle
@@ -259,9 +262,15 @@ jobs:
             echo
             echo "### 安装提示"
             echo
-            echo "下载下方的 \`${APP_NAME}-${version}.zip\`，解压后将 \`${APP_NAME}.app\` 拖入 \`/Applications\`。"
+            echo "**一键安装或更新（推荐）**：在终端执行以下命令，脚本会校验 SHA-256，将 \`${APP_NAME}.app\` 安装到 \`/Applications\`（非管理员账户为 \`~/Applications\`）并打开。"
             echo
-            echo "当前自动构建产物未进行 Developer ID 签名和公证。首次打开时，如 macOS 提示“无法验证开发者”或阻止启动，请在确认来源可信后执行以下命令移除隔离属性："
+            echo '```bash'
+            echo "curl -fsSL https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/install.sh | sh"
+            echo '```'
+            echo
+            echo "**手动安装**：下载下方的 \`${APP_NAME}-${version}.zip\`，解压后将 \`${APP_NAME}.app\` 拖入 \`/Applications\`。"
+            echo
+            echo "当前自动构建产物未进行 Developer ID 签名和公证。手动下载后首次打开时，如 macOS 提示“无法验证开发者”或阻止启动，请在确认来源可信后执行以下命令移除隔离属性："
             echo
             echo '```bash'
             echo "xattr -dr com.apple.quarantine /Applications/${APP_NAME}.app"
@@ -289,17 +298,19 @@ jobs:
           tag_name="${{ steps.version.outputs.tag_name }}"
           version="${{ steps.version.outputs.version }}"
           zip_path="${{ steps.package.outputs.zip_path }}"
+          fixed_zip_path="${{ steps.package.outputs.fixed_zip_path }}"
           checksum_path="${{ steps.package.outputs.checksum_path }}"
           notes_path="${{ steps.notes.outputs.notes_path }}"
 
           if gh release view "$tag_name" >/dev/null 2>&1; then
-            gh release upload "$tag_name" "$zip_path" "$checksum_path" --clobber
+            gh release upload "$tag_name" "$zip_path" "$fixed_zip_path" "$checksum_path" --clobber
             gh release edit "$tag_name" \
               --title "ScreenPresenter $version" \
               --notes-file "$notes_path"
           elif [ "${GITHUB_REF_TYPE}" = "tag" ]; then
             gh release create "$tag_name" \
               "$zip_path" \
+              "$fixed_zip_path" \
               "$checksum_path" \
               --title "ScreenPresenter $version" \
               --notes-file "$notes_path" \
@@ -307,6 +318,7 @@ jobs:
           else
             gh release create "$tag_name" \
               "$zip_path" \
+              "$fixed_zip_path" \
               "$checksum_path" \
               --title "ScreenPresenter $version" \
               --notes-file "$notes_path" \
