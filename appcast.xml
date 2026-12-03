@@ -7,29 +7,30 @@
         <link>https://github.com/HapticTide/ScreenPresenter</link>
         
         <item>
-            <title>Version 1.2.6</title>
+            <title>Version 1.3.0</title>
             <description>
                 <![CDATA[
-                <h2>🚀 ScreenPresenter 1.2.6</h2>
+                <h2>🚀 ScreenPresenter 1.3.0</h2>
                 <p>本次更新包含以下改动：</p>
 
                 <h3>✨ 更新内容</h3>
                 <ul>
-                    <li>fix(mirroring): 防止投屏悬停浮层遮挡偏好设置窗口</li>
+                    <li>refactor: 极简化主工程与 SwiftPM 模块化，重写设置窗口并新增外观与自动捕获</li>
+                    <li>feat: 新增一键安装脚本并更新发布配置与安装说明</li>
                 </ul>
                 ]]>
             </description>
-            <pubDate>Thu, 22 Oct 2026 02:21:56 +0000</pubDate>
+            <pubDate>Thu, 03 Dec 2026 03:27:31 +0000</pubDate>
             
-            <sparkle:version>202610221017</sparkle:version>
-            <sparkle:shortVersionString>1.2.6</sparkle:shortVersionString>
+            <sparkle:version>202612031125</sparkle:version>
+            <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             
             <enclosure 
-                url="https://github.com/HapticTide/ScreenPresenter/releases/download/1.2.6/ScreenPresenter-1.2.6.zip"
-                length="18531072"
+                url="https://github.com/HapticTide/ScreenPresenter/releases/download/1.3.0/ScreenPresenter-1.3.0.zip"
+                length="12260160"
                 type="application/octet-stream"
-                sparkle:edSignature="CD+MdDVGjDFAMDNhFF+HvR5BTMyviF6km0TAx/eF1BiURCSqFTe/CrWp0ZrRM3y7gRC9mz+emBTI2gQN1+3ECQ=="
+                sparkle:edSignature="/EXfuJBVDfXcvY8u86EFPx10w2EI6kar6Z9EXcst3gDKXiXjKbbcGsf3707xZkW3ohmMvW1H/uDyYi6NgTDAAQ=="
             />
         </item>
     </channel>
