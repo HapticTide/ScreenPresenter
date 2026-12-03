@@ -1,0 +1,109 @@
+name: ScreenPresenter
+options:
+  bundleIdPrefix: com.haptictide
+  developmentLanguage: en
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.3.0"
+    CURRENT_PROJECT_VERSION: "202607011014"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: TNX486YJGV
+    DEAD_CODE_STRIPPING: YES
+    COMBINE_HIDPI_IMAGES: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+  configs:
+    Release:
+      SWIFT_COMPILATION_MODE: wholemodule
+      SWIFT_OPTIMIZATION_LEVEL: -O
+
+packages:
+  ScreenPresenterCore:
+    path: Packages/ScreenPresenterCore
+  ScreenPresenterUI:
+    path: Packages/ScreenPresenterUI
+
+targets:
+  ScreenPresenter:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes:
+          - Info.plist
+          - ScreenPresenter.entitlements
+          - Resources/Tools/**
+      - path: App/Resources/Tools
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: ScreenPresenterCore
+      - package: ScreenPresenterUI
+      - target: ScreenPresenterAudioHelper
+        embed: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
+        codeSign: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.haptictide.ScreenPresenter
+        PRODUCT_NAME: "$(TARGET_NAME)"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: App/ScreenPresenter.entitlements
+        CODE_SIGN_IDENTITY[sdk=macosx*]: "Apple Development"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_RESOURCE_ACCESS_CAMERA: YES
+        ENABLE_USER_SELECTED_FILES: readwrite
+        AUTOMATION_APPLE_EVENTS: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: App/Info.plist
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.developer-tools"
+        INFOPLIST_KEY_NSCameraUsageDescription: "ScreenPresenter 需要访问摄像头以检测和捕获通过 USB 连接的 iOS 设备画面。"
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © 2026 Sun. All rights reserved."
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+        SWIFT_EMIT_LOC_STRINGS: YES
+
+  ScreenPresenterAudioHelper:
+    type: application
+    platform: macOS
+    sources:
+      - path: ScreenPresenterAudioHelper
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.haptictide.ScreenPresenter.AudioHelper
+        PRODUCT_NAME: "$(TARGET_NAME)"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: ScreenPresenterAudioHelper/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: "ScreenPresenter Audio Helper"
+        INFOPLIST_KEY_NSPrincipalClass: NSApplication
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+        SKIP_INSTALL: YES
+
+schemes:
+  ScreenPresenter:
+    build:
+      targets:
+        ScreenPresenter: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - package: ScreenPresenterCore/ScreenPresenterCoreTests
+        - package: ScreenPresenterUI/ScreenPresenterUITests

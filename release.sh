@@ -41,20 +41,8 @@ log_error() { echo -e "${RED}❌ $1${NC}"; }
 log_step() { echo -e "${CYAN}▶️  $1${NC}"; }
 
 prepare_generated_sources() {
-    local secrets_path="$PROJECT_DIR/$APP_NAME/Core/Utilities/Secrets.swift"
-    local secrets_template_path="$PROJECT_DIR/$APP_NAME/Core/Utilities/Secrets.swift.template"
-
-    if [ -f "$secrets_path" ]; then
-        return
-    fi
-
-    if [ ! -f "$secrets_template_path" ]; then
-        log_error "缺少 Secrets.swift.template，无法生成 Secrets.swift"
-        exit 1
-    fi
-
-    cp "$secrets_template_path" "$secrets_path"
-    log_info "已从模板生成 Secrets.swift"
+    # 已无须生成本地 Secrets.swift
+    return 0
 }
 
 # 检查参数
