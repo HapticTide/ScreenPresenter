@@ -1,0 +1,551 @@
+/*
+  Localizable.strings (Simplified Chinese)
+  ScreenPresenter
+
+  Created by Sun on 2025/12/23.
+*/
+
+// MARK: - App
+"app.name" = "屏幕演示台";
+"app.description" = "macOS 设备投屏工具\n同时展示 iOS 和 Android 设备屏幕";
+
+// MARK: - Common
+"common.ok" = "确定";
+"common.cancel" = "取消";
+"common.close" = "关闭";
+"common.copy" = "复制";
+"common.refresh" = "刷新";
+"common.install" = "安装";
+"common.version" = "版本";
+"common.status" = "状态";
+"common.error" = "错误";
+"common.unknown" = "未知";
+"common.checking" = "检查中...";
+"common.loading" = "加载中...";
+
+// MARK: - Alert
+"alert.quit" = "退出";
+"alert.cancel" = "取消";
+"alert.quitConfirmMessage" = "确定要退出 ScreenPresenter 吗？";
+"alert.quitConfirmImpactMessage" = "退出后将中断当前 %d 个正在进行的投屏会话。";
+"alert.quitConfirmShortcutHint" = "提示：在此确认弹窗显示期间，再按一次 Cmd+Q 可直接退出。";
+"alert.unsavedMarkdownQuitMessage" = "有文稿尚未保存。";
+"alert.unsavedMarkdownQuitDetail" = "共有 %d 个未保存到磁盘的文稿。要先保存再退出吗？";
+"alert.unsavedMarkdownCloseMessage" = "此文稿尚未保存。";
+"alert.unsavedMarkdownCloseDetail" = "要在关闭标签页前保存吗？";
+"alert.dontSave" = "不保存";
+
+// MARK: - Menu
+"menu.about" = "关于 ScreenPresenter";
+"menu.preferences" = "偏好设置...";
+"menu.services" = "服务";
+"menu.hide" = "隐藏 ScreenPresenter";
+"menu.hideOthers" = "隐藏其他";
+"menu.showAll" = "全部显示";
+"menu.quit" = "退出 ScreenPresenter";
+"menu.checkForUpdates" = "检查更新...";
+"menu.device" = "设备";
+"menu.capture" = "捕获";
+"menu.refreshDevices" = "刷新设备";
+"menu.exportLogs" = "导出日志...";
+"menu.close" = "关闭";
+"menu.window" = "窗口";
+"menu.minimize" = "最小化";
+"menu.zoom" = "缩放";
+"menu.bringAllToFront" = "前置全部窗口";
+"menu.help" = "帮助";
+"menu.githubHomepage" = "GitHub 主页";
+"menu.reportIssue" = "反馈问题";
+"menu.edit" = "编辑";
+"menu.undo" = "撤销";
+"menu.redo" = "重做";
+"menu.cut" = "剪切";
+"menu.copy" = "拷贝";
+"menu.paste" = "粘贴";
+"menu.selectAll" = "全选";
+"menu.find" = "查找";
+"menu.findAndReplace" = "查找和替换...";
+"menu.findNext" = "查找下一个";
+"menu.findPrevious" = "查找上一个";
+"menu.useSelectionForFind" = "用所选内容查找";
+"menu.selectAllOccurrences" = "选择所有相同项";
+"menu.selectNextOccurrence" = "选择下个相同项";
+"menu.jumpToSelection" = "跳到所选内容";
+"menu.format" = "格式";
+"menu.bold" = "粗体";
+"menu.italic" = "斜体";
+"menu.strikethrough" = "删除线";
+"menu.inlineCode" = "行内代码";
+"menu.heading" = "标题";
+"menu.heading1" = "一级标题";
+"menu.heading2" = "二级标题";
+"menu.heading3" = "三级标题";
+"menu.heading4" = "四级标题";
+"menu.heading5" = "五级标题";
+"menu.heading6" = "六级标题";
+"menu.bulletList" = "无序列表";
+"menu.numberedList" = "有序列表";
+"menu.blockquote" = "引用块";
+"menu.codeBlock" = "代码块";
+"menu.insertLink" = "插入链接...";
+"menu.insertImage" = "插入图片...";
+"menu.insertTable" = "插入表格...";
+"menu.insertHorizontalRule" = "水平分割线";
+
+// MARK: - Window
+"window.preferences" = "偏好设置";
+"window.main" = "屏幕演示台";
+
+// MARK: - Device Status
+"device.connected" = "已连接";
+"device.disconnected" = "已断开";
+"device.connecting" = "连接中...";
+"device.capturing" = "捕获中";
+"device.waitingAuth" = "等待授权";
+"device.idle" = "空闲";
+"device.paused" = "已暂停";
+"device.error" = "错误: %@";
+
+// MARK: - Device Platform
+"platform.ios" = "iOS";
+"platform.android" = "Android";
+
+// MARK: - Device Overlay
+"overlay.disconnected" = "未连接设备";
+"overlay.clickToStart" = "点击开始捕获";
+"overlay.fps" = "%d fps";
+
+// MARK: - Status Bar
+"statusBar.waitingDevice" = "等待设备连接...";
+"statusBar.ios" = "iOS: %@";
+"statusBar.android" = "Android: %@";
+
+// MARK: - Layout
+"layout.sideBySide" = "左右并排";
+"layout.dual" = "双设备并排";
+"layout.leftOnly" = "仅左侧设备";
+"layout.rightOnly" = "仅右侧设备";
+
+// MARK: - Theme
+"theme.system" = "跟随系统";
+"theme.light" = "浅色";
+"theme.dark" = "深色";
+
+// MARK: - Language
+"language.system" = "跟随系统";
+"language.en" = "English";
+"language.zhHans" = "简体中文";
+
+// MARK: - Preferences - Tabs
+"prefs.tab.general" = "通用";
+"prefs.tab.capture" = "捕获";
+"prefs.tab.recording" = "投屏录制";
+"prefs.tab.scrcpy" = "Scrcpy";
+"prefs.tab.permissions" = "权限";
+"prefs.tab.toolchain" = "工具链";
+"prefs.tab.about" = "关于";
+"prefs.searchPrompt" = "搜索设置";
+
+// MARK: - Preferences - Sections
+"prefs.section.language" = "语言";
+"prefs.section.appearance" = "外观";
+"prefs.section.layout" = "布局";
+"prefs.section.autoCapture" = "自动捕获";
+"prefs.section.frameRate" = "帧率";
+"prefs.section.recordingOutput" = "保存位置";
+"prefs.section.recordingAudio" = "音频";
+"prefs.section.audio" = "音频";
+"prefs.section.iosAudio" = "iOS 音频";
+"prefs.section.androidAudio" = "Android 音频";
+"prefs.section.android" = "Android (Scrcpy)";
+"prefs.section.video" = "视频";
+"prefs.section.display" = "显示";
+"prefs.section.advanced" = "高级";
+"prefs.section.systemPermissions" = "系统权限";
+"prefs.section.iosPermissions" = "iOS 权限";
+"prefs.section.androidPermissions" = "Android 权限";
+"prefs.section.androidToolchain" = "Android 工具链";
+
+// MARK: - Preferences - Audio
+"prefs.audio.enableCapture" = "启用音频捕获";
+"prefs.audio.volume" = "音量";
+"prefs.audio.enableCaptureRestartHint" = "(需要重启本 App 才会生效)";
+"prefs.audio.iosNote" = "音频捕获需要通过 USB 连接 iOS 设备";
+"prefs.audio.androidNote" = "需要 Android 11 或更高版本。";
+"prefs.audio.codec" = "音频编解码器";
+
+// MARK: - Preferences - General
+"prefs.general.displaySettings" = "显示设置";
+"prefs.general.autoStartCapture" = "启动时自动开始捕获";
+"prefs.general.showFPS" = "显示帧率统计";
+"prefs.general.language" = "语言";
+"prefs.general.languageNote" = "更改语言后需重启应用生效";
+
+// MARK: - Preferences - Appearance
+"prefs.appearance.mode" = "外观";
+"prefs.appearance.backgroundOpacity" = "背景透明度";
+"prefs.appearance.showDeviceBezel" = "显示设备边框";
+
+// MARK: - Preferences - Power
+"prefs.power.sectionTitle" = "电源管理";
+"prefs.power.preventAutoLock" = "捕获期间禁止自动锁屏";
+"prefs.power.preventAutoLockHelp" = "仅阻止系统自动休眠/锁屏，不影响手动锁屏";
+
+// MARK: - Preferences - Color Compensation
+"prefs.colorCompensation.sectionTitle" = "颜色补偿";
+"prefs.colorCompensation.enable" = "启用颜色补偿";
+"prefs.colorCompensation.openPanel" = "打开补偿面板...";
+"prefs.colorCompensation.description" = "在显示色彩不标准的屏幕上打开此功能并调节相关参数，以获取相对准确的投屏色彩表现。";
+
+// MARK: - Preferences - Layout
+"prefs.layout.devicePosition" = "默认设备布局";
+"prefs.layout.iosOnLeft" = "iOS | Android";
+"prefs.layout.androidOnLeft" = "Android | iOS";
+
+// MARK: - Preferences - Capture
+"prefs.capture.autoStart" = "设备就绪后自动投屏";
+"prefs.capture.autoStartHelp" = "开启后设备连接就绪即自动开启投屏；关闭后需手动点击开始投屏";
+"prefs.capture.frameRate" = "捕获帧率";
+"prefs.capture.frameRateNote" = "更高的帧率会增加 CPU 和 GPU 负载";
+"prefs.recording.saveLocation" = "保存到";
+"prefs.recording.saveLocationNote" = "录制文件将存放在所选目录的“ScreenPresenter Recordings”子文件夹中";
+"prefs.recording.chooseFolder" = "选择文件夹…";
+"prefs.recording.resetToDefault" = "恢复默认";
+"prefs.recording.enableMicrophone" = "录制麦克风音频";
+"prefs.recording.enableMicrophoneNote" = "关闭后仅录制画面，不再请求麦克风权限";
+
+// MARK: - Preferences - Scrcpy
+"prefs.scrcpy.bitrate" = "比特率";
+"prefs.scrcpy.maxSize" = "最大尺寸";
+"prefs.scrcpy.maxSizeNote" = "限制尺寸可以降低 CPU 负载";
+"prefs.scrcpy.showTouches" = "显示触摸点";
+"prefs.scrcpy.advancedNote" = "更多 scrcpy 配置请参考官方文档";
+"prefs.scrcpy.github" = "scrcpy GitHub";
+"prefs.scrcpy.noLimit" = "不限制";
+"prefs.scrcpy.pixels" = "%d 像素";
+"prefs.scrcpy.mbps" = "%d Mbps";
+"prefs.scrcpy.portRange" = "端口范围";
+"prefs.scrcpy.codec" = "视频编解码器";
+
+// MARK: - Preferences - Toolchain
+"prefs.toolchain.title" = "工具链状态";
+"prefs.toolchain.adb" = "adb: %@";
+"prefs.toolchain.scrcpy" = "scrcpy: %@";
+"prefs.toolchain.refresh" = "刷新状态";
+"prefs.toolchain.refreshStatus" = "刷新状态";
+"prefs.toolchain.installScrcpy" = "安装 scrcpy (Homebrew)";
+"prefs.toolchain.notInstalled" = "未安装";
+"prefs.toolchain.installing" = "安装中...";
+"prefs.toolchain.bundled" = "内嵌 %@";
+"prefs.toolchain.adbDesc" = "Android 调试工具";
+"prefs.toolchain.scrcpyDesc" = "Android 投屏客户端";
+"prefs.toolchain.scrcpyServerDesc" = "Android 投屏服务端 (DEX)";
+"prefs.toolchain.useCustomPath" = "使用自定义路径";
+"prefs.toolchain.pathPlaceholder" = "输入工具路径...";
+"prefs.toolchain.browse" = "浏览...";
+"prefs.toolchain.selectTool" = "选择 %@ 可执行文件";
+"prefs.toolchain.pathValid" = "路径有效";
+"prefs.toolchain.pathNotFound" = "文件不存在";
+"prefs.toolchain.pathIsDirectory" = "路径是目录，不是文件";
+"prefs.toolchain.pathNotExecutable" = "文件不可执行";
+
+// MARK: - Preferences - About
+"prefs.about.version" = "版本 %@";
+
+// MARK: - Android Device State
+"android.state.device" = "已连接";
+"android.state.unauthorized" = "等待授权";
+"android.state.offline" = "离线";
+"android.state.noPermissions" = "权限不足";
+"android.state.unknown" = "未知状态";
+
+// MARK: - Android Device Hints
+"android.hint.unauthorized" = "请在手机上点击「允许 USB 调试」";
+"android.hint.offline" = "请重新插拔数据线";
+"android.hint.noPermissions" = "请检查 adb 权限设置";
+"android.hint.unknown" = "请重新连接设备";
+
+// MARK: - iOS Device
+"ios.hint.trust" = "请在设备上点击「信任此电脑」以允许访问";
+"ios.hint.occupied" = "设备被 %@ 占用，请关闭后重试";
+"ios.hint.occupiedUnknown" = "设备被其他应用占用，请关闭后重试";
+"ios.hint.locked" = "设备已锁屏/息屏，请解锁后重试";
+"ios.hint.otherApp" = "其他应用";
+
+// MARK: - Errors
+"error.connectionFailed" = "连接失败: %@";
+"error.permissionDenied" = "权限被拒绝";
+"error.windowNotFound" = "未找到投屏窗口";
+"error.captureStartFailed" = "捕获启动失败: %@";
+"error.captureInterrupted" = "捕获已中断";
+"error.processTerminated" = "进程已终止 (退出码: %d)";
+"error.timeout" = "连接超时";
+"error.noDevice" = "没有可用的 %@ 设备";
+"error.startCaptureFailed" = "启动 %@ 捕获失败: \n%@";
+
+// MARK: - Toolbar
+"toolbar.refresh" = "刷新";
+"toolbar.refreshing" = "刷新中...";
+"toolbar.refreshComplete" = "设备列表已刷新";
+"toolbar.deviceInfoRefreshed" = "设备信息已刷新";
+"toolbar.swap" = "交换";
+"toolbar.swapPanels" = "交换";
+"toolbar.swapPanels.tooltip" = "交换设备位置";
+"toolbar.preferences" = "偏好设置";
+"toolbar.swap.tooltip" = "交换设备位置";
+"toolbar.refresh.tooltip" = "刷新设备列表";
+"toolbar.preferences.tooltip" = "偏好设置";
+"toolbar.toggleBezel" = "切换边框";
+"toolbar.toggleBezel.tooltip" = "显示/隐藏设备边框";
+"toolbar.showBezel" = "显示边框";
+"toolbar.hideBezel" = "隐藏边框";
+"toolbar.layoutMode" = "布局模式";
+"toolbar.layoutMode.tooltip" = "切换显示布局模式";
+"toolbar.preventSleep" = "防休眠";
+"toolbar.preventSleep.tooltip" = "捕获期间阻止系统自动休眠/锁屏";
+"toolbar.preventSleep.on" = "防休眠已启用";
+"toolbar.preventSleep.off" = "防休眠已禁用";
+
+// MARK: - Permission
+"permission.unknown" = "未知";
+"permission.checking" = "检查中...";
+"permission.granted" = "已授权";
+"permission.denied" = "已拒绝";
+"permission.notDetermined" = "未设置";
+"permission.screenRecording.name" = "屏幕录制";
+"permission.screenRecording.desc" = "用于捕获 Android 设备投屏画面（仅备用方案需要）";
+"permission.camera.name" = "摄像头";
+"permission.camera.desc" = "用于捕获通过 USB 连接的 iOS 设备画面";
+"permission.microphone.name" = "麦克风";
+"permission.microphone.desc" = "录制时用于采集麦克风音频";
+"permission.openSystemPrefs" = "打开设置";
+"permission.revoke" = "撤销";
+"permission.revokeTitle" = "撤销权限";
+"permission.revokeScreenRecordingHint" = "要撤销屏幕录制权限，请在「系统设置 > 隐私与安全性 > 屏幕录制」中取消勾选 ScreenPresenter，然后重启应用。";
+"permission.revokeCameraHint" = "要撤销摄像头权限，请在「系统设置 > 隐私与安全性 > 摄像头」中取消勾选 ScreenPresenter，然后重启应用。";
+"permission.revokeMicrophoneHint" = "要撤销麦克风权限，请在「系统设置 > 隐私与安全性 > 麦克风」中取消勾选 ScreenPresenter，然后重启应用。";
+"permission.revokeNote" = "要撤销权限，请点击「撤销」按钮，然后在系统设置中手动取消勾选 ScreenPresenter。更改将在重启应用后生效。";
+
+// MARK: - Background Color Mode
+"background.followTheme" = "跟随主题";
+"background.custom" = "自定义";
+
+// MARK: - Connection State
+"connection.notConnected" = "未连接";
+"connection.connecting" = "连接中...";
+"connection.waitingAuth" = "等待授权";
+"connection.connected" = "已连接";
+"connection.error" = "错误: %@";
+"connection.abnormalState" = "设备状态异常: %@";
+"connection.disconnected" = "设备断开连接";
+
+// MARK: - Overlay
+"overlay.startCapture" = "开始投屏";
+"overlay.stop" = "停止";
+"overlay.captureStopped" = "%@ 投屏已停止";
+"overlay.connectDevice" = "使用 USB 数据线连接设备";
+"overlay.connectIOS" = "使用 USB 数据线连接 iPhone";
+"overlay.connectAndroid" = "使用 USB 数据线连接 Android 设备";
+"overlay.waitingConnection" = "等待连接...";
+"overlay.deviceReady" = "设备已就绪";
+"overlay.deviceDetected" = "已检测到设备";
+"overlay.captureIOSHint" = "直接捕获 iPhone 屏幕";
+"overlay.captureAndroidHint" = "启动 scrcpy 投屏";
+"overlay.toolNotInstalled" = "%@ 未安装";
+"overlay.needInstall" = "需要安装 %@";
+"overlay.installTool" = "一键安装 %@";
+"overlay.waitingForIPhone" = "等待 iPhone 连接";
+"overlay.waitingForAndroid" = "等待 Android 连接";
+
+// MARK: - Device Info
+"deviceInfo.unknownModel" = "未知型号";
+"deviceInfo.unknownVersion" = "未知版本";
+"deviceInfo.unknown" = "未知";
+
+// MARK: - Toolchain Errors
+"toolchain.bundled" = "内嵌 %@";
+"toolchain.notFound.adb" = "未找到 adb";
+"toolchain.notFound.scrcpy" = "未找到 scrcpy";
+"toolchain.installHomebrew" = "请先安装 Homebrew";
+"toolchain.installFailed" = "安装失败";
+"toolchain.installScrcpyHint" = "需要安装 scrcpy 才能投屏 Android 设备";
+"toolchain.installScrcpyButton" = "一键安装 scrcpy";
+
+// MARK: - Android Connection
+"android.authTimeout" = "等待授权超时，请在手机上点击「允许 USB 调试」";
+"android.mirrorStartFailed" = "启动投屏失败: %@";
+"android.mirrorTerminated" = "投屏意外终止 (退出码: %d)";
+"android.cannotGetIp" = "无法获取设备 IP 地址";
+
+// MARK: - Process Errors
+"process.notFound" = "找不到可执行文件: %@";
+"process.failed" = "执行失败 (退出码: %d): %@";
+"process.timeout" = "执行超时";
+"process.cancelled" = "执行已取消";
+
+// MARK: - ADB Service
+"adb.startFailed" = "无法启动 adb 服务: %@";
+"adb.stopFailed" = "无法停止 adb 服务: %@";
+
+// MARK: - Device Capture Errors
+"capture.deviceNotConnected" = "设备未连接";
+"capture.sessionNotInitialized" = "捕获会话未初始化";
+"capture.cannotGetDevice" = "无法获取捕获设备: %@";
+"capture.cannotAddInput" = "无法添加视频输入";
+"capture.inputFailed" = "创建视频输入失败: %@";
+"capture.deviceNotReady" = "无法使用 %@。\n\n请确保：\n1. iPhone 屏幕已解锁 \n2. 在 iPhone 上点击「信任此电脑」 \n3. 已授予摄像头权限";
+"capture.cannotAddOutput" = "无法添加视频输出";
+
+// MARK: - iOS Screen Mirror
+"ios.enableFailed" = "启用失败，错误码: %d";
+
+// MARK: - iOS Device Type
+"ios.deviceType.unknown" = "未知";
+
+// MARK: - Installation Log
+"install.checkingHomebrew" = "🔍 正在检查 Homebrew...\n";
+"install.homebrewNotFound" = "❌ 未检测到 Homebrew\n\n";
+"install.installHomebrewPrompt" = "请先安装 Homebrew:\n/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"";
+"install.homebrewFound" = "✅ 找到 Homebrew: %@\n\n";
+"install.startInstall" = "📦 正在安装 scrcpy（可能需要几分钟）...\n";
+"install.installSuccess" = "✅ scrcpy 安装成功\n";
+"install.installFailed" = "❌ 安装失败: %@\n";
+"install.verifyingInstall" = "🔍 正在验证安装...\n";
+
+// MARK: - Color Compensation
+"color.preset.neutral" = "中性";
+"color.preset.coldTV" = "偏冷电视";
+"color.preset.grayishTV" = "发灰电视";
+"color.preset.oversaturatedTV" = "过饱和电视";
+"color.compensation.title" = "颜色补偿";
+"color.compensation.enabled" = "启用颜色补偿";
+"color.compensation.preset" = "预设";
+"color.compensation.compare" = "A/B 对比";
+"color.compensation.compare.compensated" = "补偿后";
+"color.compensation.compare.original" = "原始";
+"color.compensation.reset" = "重置";
+"color.compensation.savePreset" = "保存预设...";
+"color.compensation.deletePreset" = "删除";
+"color.compensation.customPresets" = "自定义";
+"color.compensation.savePresetTitle" = "保存预设";
+"color.compensation.savePresetMessage" = "请输入新预设的名称：";
+"color.compensation.savePresetPlaceholder" = "预设名称";
+"color.compensation.presetNameExists" = "已存在同名预设，请选择其他名称。";
+"color.compensation.deviceSelector" = "设备选择";
+"color.compensation.globalSettings" = "全局设置";
+"color.compensation.iosSettings" = "iOS 设置";
+"color.compensation.androidSettings" = "Android 设置";
+"color.mode.useGlobal" = "使用全局设置";
+"color.mode.independent" = "独立设置";
+"color.section.enable" = "开关";
+"color.section.preset" = "预设";
+"color.section.brightness" = "亮度曲线";
+"color.section.color" = "色彩";
+"color.section.actions" = "操作";
+"color.section.deviceMode" = "设备模式";
+"color.params.blackLift" = "黑电平";
+"color.params.whiteClip" = "白削峰";
+"color.params.highlightRollOff" = "高光滚落";
+"color.params.temperature" = "色温";
+"color.params.tint" = "色调";
+"color.params.saturation" = "饱和度";
+
+// MARK: - Toast
+"toast.exportLogsSuccess" = "日志导出成功";
+"toast.exportLogsFailed" = "日志导出失败: %@";
+
+// MARK: - Recording
+"recording.record" = "录制";
+"recording.stop" = "停止录制";
+"recording.started" = "录制已开始";
+"recording.startedNoMicrophoneDevice" = "录制已开始（未检测到麦克风，仅录制画面）";
+"recording.startedMicrophoneDenied" = "录制已开始（未授予麦克风权限，仅录制画面）";
+"recording.startedMicrophoneUnavailable" = "录制已开始（麦克风不可用，可能被其他应用占用，仅录制画面）";
+"recording.saved" = "录制已保存";
+"recording.startFailed" = "录制开始失败";
+"recording.microphonePermissionDenied" = "麦克风权限未开启，请在系统设置中允许 ScreenPresenter 访问麦克风";
+"recording.outputDirectoryUnavailable" = "无法创建录制保存目录";
+"recording.insufficientDiskSpace" = "磁盘空间不足，录制已停止";
+"recording.captureInterrupted" = "投屏已中断";
+"recording.openOutputDirectory" = "打开录制目录";
+"recording.openHistory" = "查看录制历史";
+"recording.back" = "返回";
+"recording.play" = "播放";
+"recording.pause" = "暂停";
+"recording.revealDirectory" = "查看目录";
+"recording.delete" = "删除";
+"recording.deleteConfirmTitle" = "删除这条录制记录？";
+"recording.deleteConfirmMessage" = "将把「%@」移入废纸篓，可从废纸篓恢复。";
+"recording.deleteConfirmButton" = "移入废纸篓";
+"recording.cancel" = "取消";
+"recording.deleteFailed" = "删除录制失败";
+"recording.historySummary" = "共 %1$d 条 · 占用 %2$@";
+"recording.replay" = "回放";
+"recording.noHistory" = "暂无录制记录";
+"recording.historyTitle" = "录制历史";
+"recording.historyDetail" = "%@ · %d 台设备";
+"recording.rewindFiveSeconds" = "后退5秒";
+"recording.forwardFiveSeconds" = "前进5秒";
+"recording.noSnapshots" = "暂无录制画面";
+"recording.replayLoadFailed" = "录制音频加载失败";
+"recording.replayTitle" = "回看 %@";
+"recording.replayDeviceCount" = "%d 台设备";
+"recording.savedLocation" = "已保存：%@";
+"recording.recordingWithElapsed" = "录制中 %@";
+
+// MARK: - Menu (Color)
+"menu.view" = "显示";
+"menu.colorCompensation" = "颜色补偿...";
+"menu.toggleDeviceBezel" = "显示设备边框";
+"menu.togglePreventSleep" = "捕获时禁止息屏";
+
+// MARK: - Markdown Editor
+"menu.markdown" = "文档编辑器";
+"menu.markdownNew" = "新建";
+"menu.markdownNewFromClipboard" = "从剪切板新建";
+"menu.markdownNewTab" = "新建标签页";
+"menu.markdownOpen" = "打开文件…";
+"menu.markdownOpenRecent" = "打开最近使用";
+"menu.markdownClearRecent" = "清除菜单";
+"menu.markdownCloseTab" = "关闭当前标签页";
+"menu.markdownCloseOtherTabs" = "关闭其他标签页";
+"menu.markdownCloseTabsToRight" = "关闭右侧标签页";
+"menu.markdownRevealInFinder" = "在 Finder 中打开";
+"menu.markdownCopyFilePath" = "复制文件路径";
+"menu.markdownRename" = "重命名…";
+"menu.markdownRenamePrompt" = "请输入新的文件名（无需扩展名）";
+"menu.markdownSave" = "保存";
+"menu.markdownSaveAs" = "另存为…";
+"menu.markdownZoomIn" = "放大";
+"menu.markdownZoomOut" = "缩小";
+"menu.markdownFormat" = "格式";
+"menu.markdownPosition" = "编辑器位置";
+"menu.markdownTheme" = "编辑器主题";
+"menu.markdownThemeSystem" = "跟随系统";
+"menu.markdownThemeLight" = "浅色";
+"menu.markdownThemeDark" = "深色";
+"menu.markdownSettings" = "编辑器设置";
+"menu.markdownToggle" = "显示/隐藏编辑器";
+"menu.markdownStatistics" = "字数统计";
+"menu.markdownFileVersion" = "文件版本…";
+"menu.markdownPreview" = "Markdown 预览";
+"menu.markdownEdit" = "进入编辑模式";
+"markdown.untitled" = "未命名";
+"markdown.noRecentFiles" = "暂无最近文件";
+"markdown.positionCenter" = "居中";
+"markdown.positionLeft" = "左侧";
+"markdown.positionRight" = "右侧";
+"toolbar.markdownEditor" = "Markdown";
+"toolbar.markdownEditorTooltip" = "打开/关闭文档编辑器";
+"toolbar.swap" = "交换";
+"toolbar.swapTooltip" = "交换设备位置";
+"notes.title" = "便签";
+"notes.menu" = "便签";
+"notes.toggle" = "显示/隐藏便签面板";
+"notes.tooltip" = "打开/关闭纯文本便签面板";
+"notes.position" = "便签位置";
+"notes.clearTooltip" = "清空便签";
+"notes.closeTooltip" = "关闭便签";
+"notes.placeholder" = "在此记录演示要点或走查备注…";
+"tvEnhance.title" = "电视演示增强";
+"tvEnhance.help" = "针对电视投屏微调阴影与分割线层次，避免浅灰卡片与细线在高亮屏幕上糊成一片";

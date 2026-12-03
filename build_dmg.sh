@@ -75,20 +75,8 @@ NOTARIZE_PROFILE="${NOTARIZE_PROFILE:-}"
 # ============================================================================
 
 prepare_generated_sources() {
-    local secrets_path="$PROJECT_DIR/$PROJECT_NAME/Core/Utilities/Secrets.swift"
-    local secrets_template_path="$PROJECT_DIR/$PROJECT_NAME/Core/Utilities/Secrets.swift.template"
-
-    if [ -f "$secrets_path" ]; then
-        return
-    fi
-
-    if [ ! -f "$secrets_template_path" ]; then
-        log_error "缺少 Secrets.swift.template，无法生成 Secrets.swift"
-        exit 1
-    fi
-
-    cp "$secrets_template_path" "$secrets_path"
-    log_info "已从模板生成 Secrets.swift"
+    # 已无须生成本地 Secrets.swift
+    return 0
 }
 
 # 从 Info.plist 获取版本号
@@ -101,7 +89,7 @@ get_version() {
     fi
     
     # 备选：从源代码 Info.plist 获取
-    local plist="$PROJECT_DIR/$PROJECT_NAME/Info.plist"
+    local plist="$PROJECT_DIR/App/Info.plist"
     if [ -f "$plist" ]; then
         /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$plist" 2>/dev/null || echo "1.0.0"
     else
@@ -118,7 +106,7 @@ get_build_number() {
     fi
     
     # 备选：从源代码 Info.plist 获取
-    local plist="$PROJECT_DIR/$PROJECT_NAME/Info.plist"
+    local plist="$PROJECT_DIR/App/Info.plist"
     if [ -f "$plist" ]; then
         /usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$plist" 2>/dev/null || echo "1"
     else
